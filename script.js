@@ -170,6 +170,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/B4GDPAJG8E'
     const payload = {};
     new FormData(form).forEach((v, k) => { payload[k] = v; });
     if (payload._gotcha) return;
+    if (!payload.consent) { btn.textContent = 'Нужно согласие на обработку данных'; setTimeout(() => { btn.textContent = orig; }, 2500); return; }
+    delete payload.consent;
     if (!payload.name || !payload.phone || payload.phone.replace(/\D/g, '').length < 11) {
       btn.textContent = 'Укажите имя и телефон'; setTimeout(() => { btn.textContent = orig; }, 2500); return;
     }
@@ -180,5 +182,17 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/B4GDPAJG8E'
       btn.textContent = 'Заявка отправлена, скоро перезвоним'; form.reset();
     } catch (err) { console.error(err); btn.textContent = 'Ошибка, попробуйте ещё раз'; }
     finally { setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3500); }
+  });
+
+  // cookie-плашка
+  safe(() => {
+    let ok = false; try { ok = localStorage.getItem('cookieOk') === '1'; } catch (e) {}
+    if (ok) return;
+    const b = document.createElement('div'); b.className = 'cookie'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Уведомление о cookie');
+    const p = document.createElement('p'); p.append('Сайт использует cookie и данные браузера для работы. Подробнее в ');
+    const a = document.createElement('a'); a.href = 'privacy.html'; a.textContent = 'политике конфиденциальности'; p.append(a, '.');
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn--sm'; btn.textContent = 'Понятно';
+    btn.addEventListener('click', () => { try { localStorage.setItem('cookieOk', '1'); } catch (e) {} b.remove(); });
+    b.append(p, btn); document.body.append(b);
   });
 })();
