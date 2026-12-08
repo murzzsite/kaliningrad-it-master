@@ -1,0 +1,40 @@
+{
+  "siteName": "Ремонт ПК и ноутбуков",
+  "siteUrl": "https://relive39.ru",
+  "lang": "ru",
+  "repo": "murzzsite/kaliningrad-it-master",
+  "ref": "B4GDPAJG8E",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Советы по компьютерам и ноутбукам для Калининграда, Светлогорска и Зеленоградска",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Ремонт ПК и ноутбуков",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Опишите, что случилось, и оставьте телефон. Перезвоним и согласуем время выезда.",
+  "ctaButton": "Вызвать мастера",
+  "ctaUrl": "/#order",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/presentation.html",
+    "/privacy.html"
+  ],
+  "indexNowKey": "3e9e7c9dd4c8c1965f0ed6399d80797f",
+  "previewSecret": "a343a4e8d33d1f9c",
+  "theme": {
+    "accent": "var(--sea)",
+    "bg": "var(--bg)",
+    "surface": "var(--mk-surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--muted)",
+    "accent-soft": "var(--sea-l)",
+    "text": "var(--ink)"
+  }
+}
