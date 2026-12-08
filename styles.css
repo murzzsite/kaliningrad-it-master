@@ -228,3 +228,13 @@ a{color:inherit}
 .cookie .btn{flex:0 0 auto}
 @media (max-width:480px){.cookie{flex-direction:column;align-items:stretch}}
 @media (max-width:420px){.bar{gap:8px}.logo{flex-shrink:1;min-width:0;font-size:14px}.logo svg{width:26px;height:26px}.bar .btn{padding:9px 12px}}
+
+/* визит домой */
+.visit{padding:clamp(72px,10vw,150px) var(--pad);display:grid;gap:40px;background:var(--sea-l)}
+.visit__head .lead{margin-top:20px}
+.visit__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.visit__grid>div{background:var(--surf);padding:clamp(22px,2.4vw,36px);border-radius:6px}
+.visit ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.visit li{position:relative;padding-left:26px}
+.visit li::before{content:'';position:absolute;left:0;top:.6em;width:12px;height:12px;border-radius:50%;background:var(--amber)}
+@media (max-width:900px){.visit__grid{grid-template-columns:1fr}}
