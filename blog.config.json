@@ -24,7 +24,8 @@
   "staticPages": [
     "/",
     "/presentation.html",
-    "/privacy.html"
+    "/privacy.html",
+    "/voprosy.html"
   ],
   "indexNowKey": "3e9e7c9dd4c8c1965f0ed6399d80797f",
   "previewSecret": "a343a4e8d33d1f9c",
