@@ -1,7 +1,24 @@
 {
   "site": "https://relive39.ru",
   "updated": "2026-12-10",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "pereustanovka-windows-chto-sohranit",
+      "path": "articles/pereustanovka-windows-chto-sohranit.md",
+      "title": "Перед переустановкой Windows: что сохранить, чтобы ничего не потерять",
+      "description": "Что скопировать перед переустановкой Windows, чтобы не потерять фото, документы и пароли, и сколько стоит установка с выездом в Калининграде.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://relive39.ru/blog/preview/5246db70f629/pereustanovka-windows-chto-sohranit/"
+    },
+    {
+      "slug": "ssd-ili-pamyat-dlya-starogo-noutbuka",
+      "path": "articles/ssd-ili-pamyat-dlya-starogo-noutbuka.md",
+      "title": "SSD или оперативная память: что даст старому ноутбуку вторую жизнь",
+      "description": "Как понять, чего не хватает старому ноутбуку: SSD или оперативной памяти, что проверить самому и сколько стоит апгрейд в Калининграде.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://relive39.ru/blog/preview/ea3fb79ea8ab/ssd-ili-pamyat-dlya-starogo-noutbuka/"
+    }
+  ],
   "scheduled": [
     {
       "slug": "ploho-rabotaet-wi-fi-doma",
