@@ -1,6 +1,6 @@
 {
   "site": "https://relive39.ru",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "awaiting": [
     {
       "slug": "pereustanovka-windows-chto-sohranit",
@@ -19,14 +19,14 @@
       "preview_url": "https://relive39.ru/blog/preview/ea3fb79ea8ab/ssd-ili-pamyat-dlya-starogo-noutbuka/"
     }
   ],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "ploho-rabotaet-wi-fi-doma",
       "title": "Плохо работает Wi-Fi: как найти причину дома или в офисе",
+      "url": "https://relive39.ru/blog/ploho-rabotaet-wi-fi-doma/",
       "date": "2026-12-15"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "noutbuk-tormozit-i-shumit",
       "title": "Ноутбук тормозит и шумит: что проверить и когда вызывать мастера",
