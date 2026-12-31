@@ -185,25 +185,82 @@ function withChecklistSource(lead) {
 
   // form -> Worker -> Telegram
   const form = $('#leadForm');
+  let leadPending = false;
+  const leadFeedback = document.getElementById('leadFormStatus');
+  function showLeadStatus(message, field, fallback) {
+    if (!leadFeedback) return;
+    leadFeedback.hidden = !message;
+    leadFeedback.textContent = message;
+    if (fallback) {
+      const link = document.createElement('a');
+      link.href = fallback.href;
+      link.textContent = fallback.label;
+      link.style.cssText = 'display:inline-block;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:3px';
+      if (link.protocol === 'https:') {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      leadFeedback.append(document.createElement('br'), link);
+    }
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+  form?.addEventListener('input', e => {
+    e.target.removeAttribute('aria-invalid');
+    if (!leadPending) showLeadStatus('');
+  });
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    if (leadPending) return;
     const btn = form.querySelector('button[type="submit"]');
-    const orig = btn.textContent;
-    const payload = {};
-    new FormData(form).forEach((v, k) => { payload[k] = v; });
+    const label = btn;
+    const orig = label.textContent;
+    const payload = Object.fromEntries(new FormData(form));
     if (payload._gotcha) return;
-    if (!payload.consent) { btn.textContent = 'Нужно согласие на обработку данных'; setTimeout(() => { btn.textContent = orig; }, 2500); return; }
-    delete payload.consent;
-    if (!payload.name || !payload.phone || payload.phone.replace(/\D/g, '').length < 11) {
-      btn.textContent = 'Укажите имя и телефон'; setTimeout(() => { btn.textContent = orig; }, 2500); return;
+    const fields = form.elements;
+    const contact = (payload.phone || '').trim();
+    const digits = contact.replace(/\D/g, '');
+    const validPhone = /^[+\d][\d ()-]*$/.test(contact) && digits.length === 11;
+    payload.name = (payload.name || '').trim();
+    if (!payload.name) return showLeadStatus('Укажите, как к вам обращаться.', fields.namedItem('name'));
+    if (!validPhone) return showLeadStatus('Укажите номер телефона полностью.', fields.namedItem('phone'));
+    payload.phone = contact;
+    if (!fields.namedItem('consent').checked) {
+      return showLeadStatus('Для отправки заявки отметьте согласие на обработку персональных данных.', fields.namedItem('consent'));
     }
-    btn.disabled = true; btn.textContent = 'Отправляем...';
+    delete payload.consent;
+    leadPending = true;
+    btn.disabled = true;
+    label.textContent = 'Отправляем…';
+    showLeadStatus('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      btn.textContent = 'Заявка отправлена, скоро перезвоним'; form.reset();
-    } catch (err) { console.error(err); btn.textContent = 'Ошибка, попробуйте ещё раз'; }
-    finally { setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3500); }
+
+      const response = await fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify(withChecklistSource(payload)),
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+    } catch (error) {
+      const message = error.name === 'AbortError'
+        ? 'Сервер не подтвердил получение заявки. Введённые данные остались в форме.'
+        : 'Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз.';
+      showLeadStatus(message, null, { href: 'tel:+79268992959', label: 'Позвонить +7 926 899-29-59' });
+      return;
+    } finally {
+      clearTimeout(timeout);
+      leadPending = false;
+      label.textContent = orig;
+      btn.disabled = false;
+    }
+    form.reset();
+
+    showLeadStatus('Заявка отправлена. Мастер перезвонит.');
   });
 
   // cookie-плашка
